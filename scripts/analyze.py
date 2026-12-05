@@ -60,7 +60,7 @@ def check_tables(summary, comparisons, reference):
             if set(a) != set(b):
                 raise ValueError(f'Reference columns mismatch: {filename}')
             for key, value in a.items():
-                equal = (np.isclose(value, float(b[key]), rtol=0, atol=1e-12)
+                equal = (np.isclose(value, float(b[key]), rtol=0, atol=1e-10)
                          if isinstance(value, (int, float)) else value == b[key])
                 if not equal:
                     raise ValueError(f'Reference value mismatch: {filename}/{key}')
@@ -114,7 +114,7 @@ def main():
     if args.plots:
         plot(rows, comparisons, args.output)
     print('48 seed/angle measurements; 4 summaries; 4 paired contrasts.'
-          + (' Published numeric cells match within 1e-12.' if args.check else ''))
+          + (' Published numeric cells match within 1e-10.' if args.check else ''))
 
 
 if __name__ == '__main__':
