@@ -1,7 +1,9 @@
 # Scientific limitations
 
-- **Exploratory budget:** reconstructed code, one small dataset, three seeds and
-  100 updates do not establish convergence, novelty or general model superiority.
+- **Exploratory budget:** reconstructed code, one small dataset and three seeds do
+  not establish novelty or general model superiority. The main runs used 100 updates;
+  a 3,000-update rerun gave the same conclusions, but convergence is judged only from
+  validation accuracy on 78 images.
   Large CNN validation fluctuations remain unexplained. Missing intermediate
   states prevent a causal attribution; BatchNorm is not an established cause.
 - **Data integrity:** one exact train/test pixel duplicate has conflicting labels.
@@ -16,9 +18,9 @@
   not independent examples; seed intervals do not jointly quantify training and
   finite-test uncertainty or unknown patient dependence.
 - **Comparability:** widths, parameters, operations and compute differ. Shared
-  seeds align experimental blocks, not initial weights. No parameter-matched or
-  longer-budget results are included. Short timing measurements are not universal
-  compute comparisons.
+  seeds align experimental blocks, not initial weights. No parameter-matched results
+  are included; the 3,000-update rerun is a new run, not an archived one. Short
+  timing measurements are not universal compute comparisons.
 - **Equivariance:** guarantees depend on group, grid, pooling, boundaries and
   precision. Finite batch-mean errors are not worst-case per-image bounds.
   Train-mode dropout is not pathwise invariant; accuracy alone does not establish

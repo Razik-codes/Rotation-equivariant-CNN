@@ -20,8 +20,12 @@ Validation is clean and deterministic. Additional crops/flips are disabled.
 
 Adam lr=.001, betas=(.9,.999), eps=1e−8, zero weight decay, no scheduler,
 cross-entropy and batch size 128. Each epoch has four batches of 128 and one of 34.
-All runs used 100 updates (20 epochs; 10,920 exposures). Validate every five updates
+The main runs used 100 updates (20 epochs; 10,920 exposures). Validate every five updates
 and select the earliest maximum clean-validation accuracy. No test-driven selection.
+A later rerun of all twelve runs used 3,000 updates (600 epochs), validating every
+25 updates, with everything else unchanged ([configuration](../configs/breastmnist_3000.yaml);
+[results](../results/breastmnist_3000)). Its per-angle table SHA-256 is
+`ecf6c2fe6adaec9775f6bad050c24a22bde8285853acd797836fa5db03ad1600`.
 CUDA float32 disables matmul/cuDNN TF32; matching steps does not match compute.
 
 ## Evaluation and statistics
@@ -37,7 +41,8 @@ The public [measurement table](../results/per_angle_accuracy.csv) is an unchange
 copy of the archived 48 seed/angle rows. Its SHA-256 is
 `b2ce3206b948640dfee24436b44bc8fb95e2da2cdea87c8a65d7692fc52f85a3`.
 The two public summary tables preserve the archived `mean_accuracy` rows; the
-compact analysis checks their numeric values within 1e−12. Public plots show
+compact analysis checks their numeric values within 1e−10. Means and SDs reproduce
+exactly; t-interval bounds can shift by ~1e−12 across scipy versions. Public plots show
 sample-SD bands and paired t intervals, respectively. Only this accuracy-level
 reanalysis is advertised; the full prediction-level archive is not bundled.
 
@@ -57,7 +62,10 @@ The original CNN/no-augmentation/456 validation accuracy was 83.33% at update 90
 and code checks found no demonstrated validation-mode, preprocessing, accuracy or
 checkpoint-selection defect. BN-statistic sensitivity was observed, but no cause
 of the historical collapse was established. Historical interval training loss is
-training-mode CE, not clean eval-mode training loss. Convergence remains unverified.
+training-mode CE, not clean eval-mode training loss. In the 3,000-update rerun,
+validation accuracy plateaued and selection chose updates 250–625 (C4) and
+1,450–1,900 (augmented CNN), with erratic choices for the unaugmented CNN; no
+training-loss curve was examined, so convergence is supported but not proven.
 
 ## Commands requiring separately generated or archived inputs
 
