@@ -1,9 +1,9 @@
 # Scientific limitations
 
 - **Exploratory budget:** reconstructed code, one small dataset and three seeds do
-  not establish novelty or general model superiority. The main runs used 100 updates;
-  a 3,000-update rerun gave the same conclusions, but convergence is judged only from
-  validation accuracy on 78 images.
+  not establish novelty or general model superiority. Headline results use 3,000
+  updates and the original 100-update runs reach the same conclusions, but convergence
+  is judged only from validation accuracy on 78 images.
   Large CNN validation fluctuations remain unexplained. Missing intermediate
   states prevent a causal attribution; BatchNorm is not an established cause.
 - **Data integrity:** one exact train/test pixel duplicate has conflicting labels.

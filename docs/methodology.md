@@ -20,10 +20,10 @@ Validation is clean and deterministic. Additional crops/flips are disabled.
 
 Adam lr=.001, betas=(.9,.999), eps=1e−8, zero weight decay, no scheduler,
 cross-entropy and batch size 128. Each epoch has four batches of 128 and one of 34.
-The main runs used 100 updates (20 epochs; 10,920 exposures). Validate every five updates
+The original runs used 100 updates (20 epochs; 10,920 exposures). Validate every five updates
 and select the earliest maximum clean-validation accuracy. No test-driven selection.
-A later rerun of all twelve runs used 3,000 updates (600 epochs), validating every
-25 updates, with everything else unchanged ([configuration](../configs/breastmnist_3000.yaml);
+The headline rerun of all twelve runs used 3,000 updates (600 epochs), validating
+every 25 updates, with everything else unchanged ([configuration](../configs/breastmnist_3000.yaml);
 [results](../results/breastmnist_3000)). Its per-angle table SHA-256 is
 `ecf6c2fe6adaec9775f6bad050c24a22bde8285853acd797836fa5db03ad1600`.
 CUDA float32 disables matmul/cuDNN TF32; matching steps does not match compute.
